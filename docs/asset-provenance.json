@@ -544,5 +544,17 @@
     "sha256": "b233cb4b2a8e2310ccafccb316439ce439e56efdde07ed86f656059b6a39bc3b",
     "source": "Archived indoor MuJoCo states and two time-matched onboard camera archives with field controller events; docs/obstacle-response.md",
     "treatment": "One video with labeled source transitions, logged event overlays and final recorded simulation pose held for the stop card. The WebP is a smaller animation derived from the MP4."
+  },
+  {
+    "file": "assets/xt16-components.png",
+    "sha256": "d39efe66c1224f581773be224f02e476b59032c1b4c700b26ca2eff846e615d3",
+    "source": "docs/data/xt16/results.json",
+    "treatment": "Paired bars for packet P95, scan medians and experimental keyframe alignment medians. Separate zero-based scales by column. Rendered with tools/xt16/plot.py."
+  },
+  {
+    "file": "assets/xt16-scans.png",
+    "sha256": "11ce919a3be7a1fcf92014c733d62cd109c3212e9c434c2447808b5e000d490e",
+    "source": "Four paired scan score CSV files in docs/data/xt16/",
+    "treatment": "One point per retained scan on common logarithmic axes. Color indicates the direction of change. Rendered with tools/xt16/plot.py."
   }
 ]
