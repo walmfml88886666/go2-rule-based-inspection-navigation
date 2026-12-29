@@ -559,8 +559,8 @@
   },
   {
     "file": "assets/xt16-overview.png",
-    "sha256": "3c5b9e1d6d61f262015cddaec58db1453674e11a53102db25e22c325e7fa5788",
+    "sha256": "eb4d95ee590a897bc7707bed8beca28af043fe6ac869f1577fc4dd6e7687fe7b",
     "source": "assets/mapping-calibration-ab.jpg, docs/data/xt16/results.json and four paired scan score CSV files in docs/data/xt16/",
-    "treatment": "Composite README overview combining (a) the cropped matched indoor lap panels at original aspect ratio, (b) component comparison bars and (c) a 2x2 grid of paired scan scatter plots. Rendered with tools/xt16/plot.py."
+    "treatment": "High-legibility composite README overview (2160×1832) combining (a) cropped matched indoor lap panels at original aspect ratio, (b) component comparison bars and (c) a 2x2 grid of paired scan scatter plots with minimal text. Rendered with tools/xt16/plot.py."
   }
 ]
