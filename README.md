@@ -7,7 +7,7 @@ Rule-based quadruped navigation and inspection on Unitree Go2 EDU. The supervise
 ![MuJoCo 3.10.0](https://img.shields.io/badge/Simulation-MuJoCo%203.10.0-087e72)
 [![Repository rights and attribution](https://img.shields.io/badge/License-Rights%20notice-9a6240)](LICENSE)
 
-[Overview](#overview) · [Datasets](#datasets) · [Field demos](#field-demos) · [Simulation](#slam-map-physical-simulation) · [Route audit](#run-the-route-audit) · [Acknowledgments](#acknowledgments) · [License](#license)
+[Overview](#overview) · [Mapping](#xt16-lidar-inertial-mapping) · [Datasets](#datasets) · [Field demos](#field-demos) · [Simulation](#slam-map-physical-simulation) · [Route audit](#run-the-route-audit) · [Acknowledgments](#acknowledgments) · [License](#license)
 
 ## Overview
 
@@ -23,23 +23,33 @@ Rule-based quadruped navigation and inspection on Unitree Go2 EDU. The supervise
 
 Height encodes measured map Z in metres. The orbit reveals the original scan geometry. The indoor display removes overhead points to expose interior walls and room layout. [Rendering methods and comparisons](docs/visual-comparison.md)
 
-## XT16 mapping calibration
+<a name="xt16-mapping-calibration"></a>
 
-A matched 1,040-second indoor replay used the same LIO-SAM code and sensor recording. Updating the IMU axis rotation and roll/pitch fusion weight together reduced the estimated trajectory's **vertical span from 5.97 m to 0.89 m**. Both side views share the same axes. [Calibration method and evidence](docs/mapping.md)
+## XT16 LiDAR-inertial mapping
 
-![Height-colored side views of the indoor mapping calibration comparison with estimated trajectories](assets/mapping-calibration-ab.jpg)
+The Go2 can roll and pitch while the XT16 completes a single scan. To place each return in the map, our LIO-SAM pipeline estimates when it arrived, how the robot moved during the scan and how the sensor was oriented.
 
-The XT16 frame adaptation rotates Go2 IMU vectors from frame I into LiDAR frame L. The archived A/B changes the roll/pitch fusion weight from 0.01 to 0.15 alongside that rotation.
+| Stage | What changed | What we checked |
+| --- | --- | --- |
+| Packet timing | Fit clock drift across the recording instead of applying one fixed offset. | Held-out packet timing residuals fell in all four recordings. |
+| Motion compensation | Convert each return's timestamp to scan time, rotate Go2 angular rates into the LiDAR frame and correct each point for motion. | The near-ground plane residual fell in **2,267 of 2,934 scans**. Using the original body axes raised the median in every recording. |
+| Pose estimation | Align the IMU axes and tune the roll/pitch fusion weight on a short indoor segment. | The estimated trajectory's vertical span fell from **5.97 m to 0.89 m** in a matched indoor replay. |
 
-```math
-\mathbf{v}_{L}
-=\begin{bmatrix}
-0 & 1 & 0 \\
--1 & 0 & 0 \\
-0 & 0 & 1
-\end{bmatrix}\mathbf{v}_{I},
-\qquad \Delta z = \max_i z_i-\min_i z_i
-```
+### Indoor lap before and after calibration
+
+The white line traces the estimated trajectory over 1,040 seconds. Both runs used the same recording and executable. The right panel combines a −90° rotation about Z with a weight change from 0.01 to 0.15. Both views magnify height by 4×.
+
+![Side views of the same indoor lap. The baseline trajectory slopes across the room and the calibrated trajectory stays closer to level.](assets/mapping-calibration-ab.jpg)
+
+### Component tests across four recordings
+
+The first two tests compare a fixed offset with a drift model, and raw scans with gyro-corrected scans. The third evaluates an **offline prototype** that adjusts keyframe heights where different scans observe the same patch of ground. It reduced median disagreement on all three available dense maps. Two indoor test folds had larger 95th-percentile residuals.
+
+[![Before and after values for packet timing, within-scan planarity and between-keyframe height agreement across small and large indoor and outdoor recordings](assets/xt16-components.png)](docs/xt16-experiments.md)
+
+S and L denote the small and large scenes. Each column measures a different form of internal consistency. Absolute map accuracy requires independent ground truth. The prototype leaves the field maps unchanged.
+
+[Mapping pipeline and calibration sweep](docs/mapping.md) · [Paired scan plots, controls and limitations](docs/xt16-experiments.md) · [Results](docs/data/xt16/) · [Analysis code](tools/xt16/)
 
 ## Navigation and line-of-sight layers
 
