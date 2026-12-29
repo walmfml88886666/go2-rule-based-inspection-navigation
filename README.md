@@ -35,21 +35,11 @@ The Go2 can roll and pitch while the XT16 completes a single scan. To place each
 | Motion compensation | Convert each return's timestamp to scan time, rotate Go2 angular rates into the LiDAR frame and correct each point for motion. | The near-ground plane residual fell in **2,267 of 2,934 scans**. Using the original body axes raised the median in every recording. |
 | Pose estimation | Align the IMU axes and tune the roll/pitch fusion weight on a short indoor segment. | The estimated trajectory's vertical span fell from **5.97 m to 0.89 m** in a matched indoor replay. |
 
-### Indoor lap before and after calibration
+[![Combined XT16 mapping overview: (a) matched 1,040 s indoor lap before and after calibration, (b) component comparisons for clock drift, gyro deskew and experimental Z alignment across four recordings, and (c) per-scan rotational deskew residuals on log scales](assets/xt16-overview.png)](docs/xt16-experiments.md)
 
-The white line traces the estimated trajectory over 1,040 seconds. Both runs used the same recording and executable. The right panel combines a −90° rotation about Z with a weight change from 0.01 to 0.15. Both views magnify height by 4×.
+**(a)** Matched 1,040 s indoor replay combining a −90° rotation about Z and an IMU weight change from 0.01 to 0.15 (height magnified 4×). **(b)** Offline checks across small (S) and large (L) indoor and outdoor recordings; the experimental Z alignment reduced median disagreement on all three available dense maps, though two indoor test folds had larger 95th-percentile residuals. **(c)** Per-scan near-ground plane residuals after rotational deskew using aligned LiDAR axes. All metrics measure internal consistency rather than absolute accuracy, and the prototype leaves the field maps unchanged.
 
-![Side views of the same indoor lap. The baseline trajectory slopes across the room and the calibrated trajectory stays closer to level.](assets/mapping-calibration-ab.jpg)
-
-### Component tests across four recordings
-
-The first two tests compare a fixed offset with a drift model, and raw scans with gyro-corrected scans. The third evaluates an **offline prototype** that adjusts keyframe heights where different scans observe the same patch of ground. It reduced median disagreement on all three available dense maps. Two indoor test folds had larger 95th-percentile residuals.
-
-[![Before and after values for packet timing, within-scan planarity and between-keyframe height agreement across small and large indoor and outdoor recordings](assets/xt16-components.png)](docs/xt16-experiments.md)
-
-S and L denote the small and large scenes. Each column measures a different form of internal consistency. Absolute map accuracy requires independent ground truth. The prototype leaves the field maps unchanged.
-
-[Mapping pipeline and calibration sweep](docs/mapping.md) · [Paired scan plots, controls and limitations](docs/xt16-experiments.md) · [Results](docs/data/xt16/) · [Analysis code](tools/xt16/)
+[Mapping pipeline and calibration sweep](docs/mapping.md) · [Experiments, controls and limitations](docs/xt16-experiments.md) · [Full-size panels: (a)](assets/mapping-calibration-ab.jpg) [(b)](assets/xt16-components.png) [(c)](assets/xt16-scans.png) · [Results](docs/data/xt16/) · [Analysis code](tools/xt16/)
 
 ## Navigation and line-of-sight layers
 

@@ -556,5 +556,11 @@
     "sha256": "11ce919a3be7a1fcf92014c733d62cd109c3212e9c434c2447808b5e000d490e",
     "source": "Four paired scan score CSV files in docs/data/xt16/",
     "treatment": "One point per retained scan on common logarithmic axes. Color indicates the direction of change. Rendered with tools/xt16/plot.py."
+  },
+  {
+    "file": "assets/xt16-overview.png",
+    "sha256": "3c5b9e1d6d61f262015cddaec58db1453674e11a53102db25e22c325e7fa5788",
+    "source": "assets/mapping-calibration-ab.jpg, docs/data/xt16/results.json and four paired scan score CSV files in docs/data/xt16/",
+    "treatment": "Composite README overview combining (a) the cropped matched indoor lap panels at original aspect ratio, (b) component comparison bars and (c) a 2x2 grid of paired scan scatter plots. Rendered with tools/xt16/plot.py."
   }
 ]
